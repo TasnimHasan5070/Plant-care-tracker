@@ -9,6 +9,7 @@ import Details from './Details';
 import Login from './Login';
 import Register from './Register';
 import Update from './Update';
+import Privateroute from './Privateroute';
     const route=createBrowserRouter([
         {
             path:'/',
@@ -25,11 +26,11 @@ import Update from './Update';
                 },
                 {
                     path:'addplant',
-                    element:<Addplant></Addplant>,
+                    element:<Privateroute><Addplant></Addplant></Privateroute>,
                 },
                 {
                     path:'myplant',
-                    element:<Myplant></Myplant>,
+                    element:<Privateroute><Myplant></Myplant></Privateroute>,
                     loader:()=>fetch('http://localhost:3000/plants')
                 },
                 {

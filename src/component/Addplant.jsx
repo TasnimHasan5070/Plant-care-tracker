@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router';
+import Swal from 'sweetalert2';
 const Addplant = () => {
 
            const [inputvalue,setinputvalue]=useState('')
@@ -22,7 +23,17 @@ const Addplant = () => {
                 body:JSON.stringify(formdata)
              })
              .then(res=>res.json())
-             .then(data=>console.log(data))
+             .then(data=>{
+              console.log(data)
+              if(data.insertedId){
+                Swal.fire({
+               title: "Plant Added!",
+               icon: "success",
+               draggable: true
+               });
+              }
+            })
+            .catch(error=>console.log(error))
            }
 
     return (

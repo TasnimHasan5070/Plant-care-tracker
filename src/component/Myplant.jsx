@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Authcontext } from './Authcontext';
 import { NavLink, useLoaderData } from 'react-router';
 import { FaArrowAltCircleLeft } from "react-icons/fa";
@@ -9,15 +9,20 @@ import "aos/dist/aos.css"
 import userpic from '../assets/userpic.png'
 import Plantcard from './Plantcard';
 import Swal from 'sweetalert2';
+import Loader from './Loader';
 const Myplant = () => {
     Aos.init({
      duration: 900
     });
-    const {user}=useContext(Authcontext)
+    const {user,loader,setloader}=useContext(Authcontext)
     const myplant=useLoaderData();
-    const filterdata=myplant.filter((plant)=>plant.email==user?.email)
+    const [myplants,setmyplants]=useState([]);
+    useEffect(()=>{
+        const filterdata=myplant.filter((plant)=>plant.email==user?.email)
+        setmyplants(filterdata)
     console.log(filterdata)
-    const [myplants,setmyplants]=useState(filterdata);
+    },[myplants])
+
     const handledelete=(id)=>{
       Swal.fire({
   title: "Are you sure?",
@@ -44,13 +49,16 @@ const Myplant = () => {
       title: "Deleted!",
       text: "Your file has been deleted.",
       icon: "success"
-    });
-  }  
+     });
+     }  
     })  
-  }
-});
     }
-
+   });
+    }
+    
+if(user){
+  setloader(false)
+}
 
     return (
         <div>
@@ -90,6 +98,9 @@ const Myplant = () => {
            </div>
            </div>
              </div>
+             {
+              (loader&&<Loader></Loader>)
+             }
              <div className='grid grid-cols-3 mt-10  ml-16'>
               {
                myplants.map((plant)=><Plantcard Plant={plant} key={plant._id}></Plantcard>)

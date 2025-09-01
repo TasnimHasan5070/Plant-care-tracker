@@ -6,11 +6,15 @@ const auth=getAuth(app)
 const Authprovider = ({children}) => {
   const provider=new GoogleAuthProvider()
 const [user,setuser]=useState(null)
+const [loader,setloader]=useState(true);
+
       const signup=(email,password)=>{
+           setloader(true)
            return  createUserWithEmailAndPassword(auth,email,password);
       }
  
       const signin=(email,password)=>{
+           setloader(true)
            return signInWithEmailAndPassword(auth,email,password)
       }
 
@@ -31,7 +35,9 @@ const [user,setuser]=useState(null)
               if(currentuser){
                 setuser(currentuser)
                 console.log(currentuser)
+                setloader(false)
               }
+              
               else{
                 setuser(null)
               }
@@ -47,7 +53,9 @@ const authdata={
         signingoogle,
         user,
         updateprofile,
-        logout
+        logout,
+        loader,
+        setloader
       }
 
 
