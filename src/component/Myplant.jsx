@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { Authcontext } from './Authcontext';
 import { NavLink, useLoaderData } from 'react-router';
 import { FaArrowAltCircleLeft } from "react-icons/fa";
@@ -8,6 +8,7 @@ import Aos from 'aos';
 import "aos/dist/aos.css"
 import userpic from '../assets/userpic.png'
 import Plantcard from './Plantcard';
+import Swal from 'sweetalert2';
 const Myplant = () => {
     Aos.init({
      duration: 900
@@ -16,6 +17,41 @@ const Myplant = () => {
     const myplant=useLoaderData();
     const filterdata=myplant.filter((plant)=>plant.email==user?.email)
     console.log(filterdata)
+    const [myplants,setmyplants]=useState(filterdata);
+    const handledelete=(id)=>{
+      Swal.fire({
+  title: "Are you sure?",
+  text: "You won't be able to revert this!",
+  icon: "warning",
+  showCancelButton: true,
+  confirmButtonColor: "#3085d6",
+  cancelButtonColor: "#d33",
+  confirmButtonText: "Yes, delete it!"
+}).then((result) => {
+  if(result.isConfirmed){
+  const remainingplant=myplants.filter(plant=>plant?._id!==id)
+  setmyplants(remainingplant);
+  fetch(`http://localhost:3000/plants/${id}`,{
+        method:'DELETE',
+        headers:{"content-type":"application/json"},
+      }
+    )
+    .then(res=>res.json())
+    .then(data=>{
+      console.log(data)
+      if(data.deletedCount==1){
+    Swal.fire({
+      title: "Deleted!",
+      text: "Your file has been deleted.",
+      icon: "success"
+    });
+  }  
+    })  
+  }
+});
+    }
+
+
     return (
         <div>
             <div>
@@ -42,7 +78,7 @@ const Myplant = () => {
              
              <div className="card w-56 bg-base-100 card-sm shadow-lg" data-aos="zoom-in-up">
            <div className="card-body">
-           <h2 className="text-center text-2xl font-bold text-red-600">{filterdata.length}</h2>
+           <h2 className="text-center text-2xl font-bold text-red-600">{myplants.length}</h2>
            <p className='font-bold text-2xl text-green-700'>your total plants</p>
            </div>
            </div>
@@ -56,14 +92,28 @@ const Myplant = () => {
              </div>
              <div className='grid grid-cols-3 mt-10  ml-16'>
               {
-                filterdata.map((plant)=><Plantcard Plant={plant} key={plant._id}></Plantcard>)
+               myplants.map((plant)=><Plantcard Plant={plant} key={plant._id}></Plantcard>)
               }
              </div>
 
              <h1 className='font-bold text-5xl text-yellow-700 cardo-regular  flex justify-center ml-5 mt-10' data-aos='fade-up'>You can Update or Delete any of your plants</h1>
-             <div className='flex justify-center'>
-             <h1 className='text-white bg-green-500 font-extrabold rounded-2xl px-3 py-1 text-4xl w-52 cardo-regular text-center ml-10 mt-20'>Update</h1>
-             <h1 className='text-white bg-green-500 font-extrabold rounded-2xl px-3 py-1 text-4xl w-52 cardo-regular text-center ml-10 mt-20'>Delete</h1>
+             <div className='flex justify-center mb-32'>
+              <div className="dropdown ">
+            <h1  tabIndex={0} role="button" className='text-white bg-green-500 font-extrabold rounded-2xl px-3 py-1 text-4xl w-52 cardo-regular text-center ml-10 mt-20'>Update</h1>
+           <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm mb-32">
+           {
+            myplants.map((Plant)=><NavLink to={`/update/${Plant._id}`} key={Plant._id}><button key={Plant._id} className='hover:bg-green-100'><li className='font-bold text-lg text-green-700 '>{Plant.plant}</li></button></NavLink>)
+           }
+          </ul>
+          </div>
+          <div className="dropdown">
+            <h1  tabIndex={0} role="button" className='text-white bg-green-500 font-extrabold rounded-2xl px-3 py-1 text-4xl w-52 cardo-regular text-center ml-10 mt-20'>Delete</h1>
+           <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm mb-32">
+           {
+            myplants.map((Plant)=><button onClick={()=>handledelete(Plant._id)} className='hover:bg-green-100'><li key={Plant._id} className='font-bold text-lg text-green-700 '>{Plant.plant}</li></button>)
+           }
+          </ul>
+          </div>
              </div>
             </div>
         </div>

@@ -8,6 +8,7 @@ import Allplant from './Allplant';
 import Details from './Details';
 import Login from './Login';
 import Register from './Register';
+import Update from './Update';
     const route=createBrowserRouter([
         {
             path:'/',
@@ -43,6 +44,11 @@ import Register from './Register';
                {
                 path:'/registration',
                 element:<Register></Register>
+               },
+               {
+                path:'/update/:id',
+                 element:<Update></Update>,
+                 loader:({params})=>fetch(`http://localhost:3000/plants/${params.id}`)
                }
             ]
         }
