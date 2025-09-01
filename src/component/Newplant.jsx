@@ -21,7 +21,7 @@ const Newplant = () => {
             <h1 className='text-green-600 text-4xl cardo-regular mt-10 text-center'>New<span className='text-green-600 text-4xl cardo-regular font-bold'>Plants</span></h1>
            <div className='grid grid-cols-3 gap-8 mt-16 '>
             {
-                newplant.slice(0,6).map((Plant,index)=><div data-aos={index<3?'fade-left':'fade-right'}><Plantcard key={Plant._id} Plant={Plant} ></Plantcard></div>)
+                newplant.slice(0,6).map((Plant,index)=><div data-aos={index<3?'fade-left':'fade-right'} key={Plant._id}><Plantcard key={Plant._id} Plant={Plant} ></Plantcard></div>)
             }
             </div> 
             
