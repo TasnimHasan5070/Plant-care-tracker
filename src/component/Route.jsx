@@ -23,7 +23,7 @@ import Error from './Error';
                 {
                      path:'allplant',
                      element:<Allplant></Allplant>,
-                     loader:()=>fetch('http://localhost:3000/plants')
+                     loader:()=>fetch('https://plant-care-tracker-server-brown.vercel.app/plants')
                 },
                 {
                     path:'addplant',
@@ -32,12 +32,12 @@ import Error from './Error';
                 {
                     path:'myplant',
                     element:<Privateroute><Myplant></Myplant></Privateroute>,
-                    loader:()=>fetch('http://localhost:3000/plants')
+                    loader:()=>fetch('https://plant-care-tracker-server-brown.vercel.app/plants')
                 },
                 {
                     path:'/plants/:id',
                     element:<Privateroute><Details></Details></Privateroute>,
-                    loader:({params})=>fetch(`http://localhost:3000/plants/${params.id}`)
+                    loader:({params})=>fetch(`https://plant-care-tracker-server-brown.vercel.app/plants/${params.id}`)
                 },
                {
                 path:'/login',
@@ -50,7 +50,7 @@ import Error from './Error';
                {
                 path:'/update/:id',
                  element:<Update></Update>,
-                 loader:({params})=>fetch(`http://localhost:3000/plants/${params.id}`)
+                 loader:({params})=>fetch(`https://plant-care-tracker-server-brown.vercel.app/plants/${params.id}`)
                }
             ]
         },

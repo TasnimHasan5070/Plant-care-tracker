@@ -8,7 +8,7 @@ const Newplant = () => {
 });
     const [newplant,setnewplant]=useState([])
      useEffect(()=>{
-        fetch('http://localhost:3000/plants')
+        fetch('https://plant-care-tracker-server-brown.vercel.app/plants')
         .then(res=>res.json())
         .then(data=>{
             setnewplant(data)

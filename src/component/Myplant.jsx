@@ -36,7 +36,7 @@ const Myplant = () => {
   if(result.isConfirmed){
   const remainingplant=myplants.filter(plant=>plant?._id!==id)
   setmyplants(remainingplant);
-  fetch(`http://localhost:3000/plants/${id}`,{
+  fetch(`https://plant-care-tracker-server-brown.vercel.app/plants/${id}`,{
         method:'DELETE',
         headers:{"content-type":"application/json"},
       }

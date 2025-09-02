@@ -7,7 +7,7 @@ const Update = () => {
     e.preventDefault()
     const form=e.target
      const formdata=Object.fromEntries(new FormData(form).entries())
-     fetch(`http://localhost:3000/update/${_id}`,{
+     fetch(`https://plant-care-tracker-server-brown.vercel.app/update/${_id}`,{
       method:'PATCH',
       headers:{"content-type":"application/json"},
       body:JSON.stringify(formdata)

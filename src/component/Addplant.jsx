@@ -16,7 +16,7 @@ const Addplant = () => {
             e.preventDefault();
             const form=e.target
             const formdata=Object.fromEntries(new FormData(form).entries())
-             fetch('http://localhost:3000/plants',{
+             fetch('https://plant-care-tracker-server-brown.vercel.app/plants',{
                 method:'POST',
                 headers:{
                   'content-type':'application/json'

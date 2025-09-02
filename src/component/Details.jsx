@@ -28,7 +28,7 @@ console.log(lastdatefromtoday,nextdatefromtoday)
                 <div className='flex justify-center gap-64 mt-10'>
                     <NavLink to={`/`}><FaArrowAltCircleLeft color='green' size={50}/></NavLink>
                    <NavLink to={`/allplant`}><button className='bg-green-600 rancho-regular text-white px-5 rounded-2xl font-bold  py-1 text-2xl'>Show All Plants</button></NavLink>
-                    <button className='bg-green-600 rancho-regular text-white px-5 rounded-2xl font-bold  py-1 text-2xl'>My Plants</button>
+                   <NavLink to={`/myplant`}><button className='bg-green-600 rancho-regular text-white px-5 rounded-2xl font-bold  py-1 text-2xl'>My Plants</button></NavLink>
                 </div>
                <div className='ml-64 flex justify-center gap-12 bg-base-200 pl-20  pb-8 mt-10 rounded-3xl w-[900px]'>
                     <div data-aos='fade-right'>

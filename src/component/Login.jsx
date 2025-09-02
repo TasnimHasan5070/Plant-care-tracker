@@ -15,7 +15,7 @@ const Login = () => {
           e.preventDefault()
          const email=e.target.email.value
          const pass=e.target.password.value 
-         console.log(email,pass)
+        // console.log(email,pass)
          e.target.reset()
          signin(email,pass)
          .then(res=>{

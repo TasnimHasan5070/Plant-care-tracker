@@ -14,7 +14,7 @@ const Register = () => {
                 const photo=e.target.photo.value 
                  const email=e.target.email.value 
                  const pass=e.target.pass.value 
-                 console.log(name,email,pass,photo)
+                // console.log(name,email,pass,photo)
                  e.target.reset()
                  signup(email,pass)
                  .then((res)=>{
