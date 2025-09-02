@@ -1,11 +1,14 @@
 import React from 'react';
 import planting from '../assets/planting.png'
-import { NavLink } from 'react-router';
+import { Navigate, NavLink, useLocation, useNavigate} from 'react-router';
 import { FaArrowAltCircleLeft } from "react-icons/fa";
 import { useContext } from 'react';
 import { Authcontext } from './Authcontext';
 const Login = () => {
       const {signin,signingoogle}=useContext(Authcontext)
+      const location=useLocation()
+      console.log(location);
+      const navigate=useNavigate()
       const handlelogin=(e)=>{
           e.preventDefault()
          const email=e.target.email.value
@@ -13,7 +16,10 @@ const Login = () => {
          console.log(email,pass)
          e.target.reset()
          signin(email,pass)
-         .then(res=>console.log(res.user))
+         .then(res=>{
+         navigate(`${location.state.from.pathname}`)
+          console.log(res.user)
+        })
       }
 
      const handlegooglelogin=()=>{

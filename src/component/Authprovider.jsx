@@ -40,6 +40,7 @@ const [loader,setloader]=useState(true);
               
               else{
                 setuser(null)
+                setloader(false)
               }
              })
             return()=>{

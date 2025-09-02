@@ -20,8 +20,8 @@ const Myplant = () => {
     useEffect(()=>{
         const filterdata=myplant.filter((plant)=>plant.email==user?.email)
         setmyplants(filterdata)
-    console.log(filterdata)
-    },[myplants])
+   // console.log(filterdata)
+    },[])
 
     const handledelete=(id)=>{
       Swal.fire({
