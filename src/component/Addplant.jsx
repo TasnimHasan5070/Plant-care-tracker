@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
 const Addplant = () => {
 
@@ -11,6 +11,7 @@ const Addplant = () => {
            const handlecare=(value)=>{
             setcare(value)
            }
+           const navigate=useNavigate();
            const handleaddplant=(e)=>{
             e.preventDefault();
             const form=e.target
@@ -27,10 +28,12 @@ const Addplant = () => {
               console.log(data)
               if(data.insertedId){
                 Swal.fire({
-               title: "Plant Added!",
+               title: "Plant Added Successfully!",
                icon: "success",
                draggable: true
                });
+               
+               navigate('/allplant');
               }
             })
             .catch(error=>console.log(error))

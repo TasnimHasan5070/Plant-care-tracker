@@ -106,7 +106,16 @@ if(user){
                myplants.map((plant)=><Plantcard Plant={plant} key={plant._id}></Plantcard>)
               }
              </div>
+             
+              {
+              myplants.length==0&& 
+              <div>
+             <h1 className='font-bold text-5xl text-yellow-700 cardo-regular  flex justify-center ml-5 mt-7'>Ready to grow something beautiful?</h1>
+              <p className='font-bold text-2xl text-green-700 cardo-regular  flex justify-center ml-5 mt-3' data-aos='fade-up'>Pick a plant to start tracking and we'll remind you when it needs love.</p>
+              </div>
+              }
 
+             {myplants.length>0 && <div>
              <h1 className='font-bold text-5xl text-yellow-700 cardo-regular  flex justify-center ml-5 mt-10' data-aos='fade-up'>You can Update or Delete any of your plants</h1>
              <div className='flex justify-center mb-32'>
               <div className="dropdown ">
@@ -125,7 +134,9 @@ if(user){
            }
           </ul>
           </div>
+          </div>
              </div>
+                }
             </div>
         </div>
     );

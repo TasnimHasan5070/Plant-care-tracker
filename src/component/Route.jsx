@@ -10,6 +10,7 @@ import Login from './Login';
 import Register from './Register';
 import Update from './Update';
 import Privateroute from './Privateroute';
+import Error from './Error';
     const route=createBrowserRouter([
         {
             path:'/',
@@ -35,7 +36,7 @@ import Privateroute from './Privateroute';
                 },
                 {
                     path:'/plants/:id',
-                    element:<Details></Details>,
+                    element:<Privateroute><Details></Details></Privateroute>,
                     loader:({params})=>fetch(`http://localhost:3000/plants/${params.id}`)
                 },
                {
@@ -52,6 +53,10 @@ import Privateroute from './Privateroute';
                  loader:({params})=>fetch(`http://localhost:3000/plants/${params.id}`)
                }
             ]
+        },
+        {
+            path:'*',
+            element:<Error></Error>
         }
     ])
 

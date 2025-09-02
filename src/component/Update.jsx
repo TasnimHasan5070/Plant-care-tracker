@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { NavLink, useLoaderData } from 'react-router';
-
+import { NavLink, useLoaderData, useNavigate } from 'react-router';
+import Swal from 'sweetalert2';
 const Update = () => {
+  const navigat=useNavigate()
   const handleupdateplant=(e)=>{
     e.preventDefault()
     const form=e.target
@@ -12,7 +13,17 @@ const Update = () => {
       body:JSON.stringify(formdata)
      })
      .then(res=>res.json())
-     .then(data=>console.log(data))
+     .then(data=>{
+      console.log(data)
+      if(data.modifiedCount==1){
+        Swal.fire({
+                       title: "Update Successfully!",
+                       icon: "success",
+                       draggable: true
+                       });
+      }
+       navigat('/allplant')
+    })
 }
 const [inputvalue,setinputvalue]=useState('')
 const [inputcare,setinputcare]=useState('')

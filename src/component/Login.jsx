@@ -4,6 +4,8 @@ import { Navigate, NavLink, useLocation, useNavigate} from 'react-router';
 import { FaArrowAltCircleLeft } from "react-icons/fa";
 import { useContext } from 'react';
 import { Authcontext } from './Authcontext';
+import Swal from 'sweetalert2';
+import swal from 'sweetalert';
 const Login = () => {
       const {signin,signingoogle}=useContext(Authcontext)
       const location=useLocation()
@@ -17,9 +19,14 @@ const Login = () => {
          e.target.reset()
          signin(email,pass)
          .then(res=>{
-         navigate(`${location.state.from.pathname}`)
+         //navigate(`${location?.state?.from?.pathname}`||`/`)
+         navigate(`${location.state?location.state?.from?.pathname:'/'}`)
           console.log(res.user)
         })
+        .catch((error)=>{
+         swal(`${error.message}`, "you have to provide correct info!", "error");   
+       });
+       
       }
 
      const handlegooglelogin=()=>{

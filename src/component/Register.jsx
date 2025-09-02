@@ -1,9 +1,12 @@
 import React, { useContext } from 'react';
 import planting from '../assets/planting.png'
 import { FaArrowAltCircleLeft } from "react-icons/fa";
-import { NavLink } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
 import { Authcontext } from './Authcontext';
+import Swal from 'sweetalert2';
+import swal from 'sweetalert';
 const Register = () => {
+    const navigate=useNavigate()
     const {signup,updateprofile}=useContext(Authcontext)
     const handleregister=(e)=>{
                 e.preventDefault();
@@ -21,9 +24,18 @@ const Register = () => {
                         displayName:name,photoURL:photo
                     })
                     console.log(res.user)
+                    Swal.fire({
+                      title: "Successfully Created Your Account",
+                      icon: "success",
+                      draggable: true
+                       });
+                      navigate('/')
+                 })
+                 .catch((error)=>{
+                  swal(`${error.message}`,"Already you have an account,please LogIn", "error");
                  })
                  
-    }
+               }
     return (
         <div>
             <div>
@@ -46,7 +58,9 @@ const Register = () => {
   <input type="email" className="input w-3xl h-16 rounded-2xl border border-green-400 placeholder:text-lg hover:bg-green-200 focus:border-green-400 focus:outline-0" placeholder="Email" name='email' required/>
 
   <label className="label text-xl text-green-700 rancho-regular">Password</label>
-  <input type="password" className="input w-3xl h-16 rounded-2xl border border-green-400 placeholder:text-lg hover:bg-green-200 focus:border-green-400 focus:outline-0" placeholder="Password" name='pass' required/>
+  <input type="password" className="input w-3xl h-16 rounded-2xl border border-green-400 placeholder:text-lg hover:bg-green-200 focus:border-green-400 focus:outline-0" placeholder="Password" name='pass' required minlength="6"
+    pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
+    title="Must be more than 6 characters,lowercase letter, uppercase letter"/>
 
   <div className='mt-6'><button type='submit' className="btn bg-green-400 text-xl font-extrabold rancho-regular text-white w-full mt-4 rounded-2xl hover:bg-green-600">Registration</button></div>
 </fieldset>
